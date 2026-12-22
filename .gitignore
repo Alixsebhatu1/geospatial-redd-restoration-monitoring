@@ -1,0 +1,38 @@
+# Sensitive and local data
+.env
+*.key
+*.pem
+credentials/
+private_data/
+raw_data/
+restricted_data/
+*.backup
+*.bak
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.tif
+*.tiff
+*.vrt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# QGIS local files
+*.qgz~
+*.qgs~
+*.qgd
+*.qmd
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
