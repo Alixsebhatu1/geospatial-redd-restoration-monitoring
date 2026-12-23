@@ -1,59 +1,65 @@
-
-
 # Data Sources
 
+This document records the datasets and data sources used in the Amhara REDD+ geospatial restoration monitoring workflow. Verified information is distinguished from details that still require confirmation.
 
-
-This document records the datasets and data sources used in the Amhara REDD+ geospatial restoration monitoring workflow. Unverified source details are explicitly identified rather than inferred.
-
-
-
-## Dataset inventory
-
-
+## 1. Dataset inventory
 
 | Dataset | Provider / collection | Period | Resolution | CRS | License / access |
-
 |---|---|---|---|---|---|
+| Restoration-site boundaries | Amhara REDD+ restoration-site inventory. Original institutional source requires confirmation. Cleaned inventory contains 1,522 polygon features. | Used for 2017-2025 monitoring. Inventory acquisition date not recorded. | Vector polygons; original mapping scale not recorded. | Original source CRS requires confirmation. | Institutional permission and data-sharing conditions must be confirmed before redistribution. |
+| Satellite imagery | Sentinel-2 imagery processed in Google Earth Engine, as documented in project methodology. Exact collection ID and original processing implementation are not independently verified. | 2017 baseline and 2025 assessment. Exact acquisition dates require confirmation. | B4 red and B8 near-infrared bands documented for NDVI. Native resolution requires confirmation. | Original image-processing CRS requires confirmation. | Applicable Copernicus/Sentinel and Google Earth Engine terms must be checked for the exact product. |
+| Six-band monitoring raster | Existing merged Google Earth Engine raster used by the public site and woreda analysis script. | Represents 2017 baseline and 2025 assessment indicators. | Approximately 30 m nominal resolution. | EPSG:4326 (WGS 84). | Asset access is controlled by its owner. Confirm permission before redistribution. |
+| Woreda identification | `Wereda_Nam` attribute in the restoration-site inventory. The analysis script groups restoration-site polygons using this attribute. | Used for 2017-2025 monitoring summaries. | Attribute-based grouping of restoration-site polygons. | Inherits the source site geometries. | Subject to the access and redistribution conditions of the site inventory. |
+| Ancillary variables | No additional ancillary dataset confirmed in the available public analysis workflow. | Not applicable until a dataset is identified. | Not applicable. | Not applicable. | Not applicable. |
 
-| Restoration-site boundaries | Amhara REDD+ restoration-site inventory. Original institutional source and asset metadata require confirmation. The cleaned monitoring inventory contains 1,522 site polygons. | Inventory acquisition date not recorded; used for the 2017-2025 monitoring workflow. | Vector polygons; source scale not recorded. | Not recorded; verify from original boundary metadata. | Institutional permission and data-sharing conditions must be confirmed before public redistribution. |
+## 2. Verified six-band raster metadata
 
-| Satellite imagery | Sentinel-2 imagery processed in Google Earth Engine. Exact Earth Engine collection ID requires verification. | 2017 baseline and 2025 assessment; exact acquisition-date windows not recorded. | B4 (red) and B8 (near-infrared) used for NDVI. Native band resolution and analysis/export resolution require verification. | Not recorded; verify from the processing script and raster metadata. | Applicable Copernicus/Sentinel data terms and Google Earth Engine terms; confirm the exact product and applicable conditions. |
+The existing merged monitoring raster has the following documented properties:
 
-| Administrative boundaries | Provider, dataset name and version not recorded in the available documentation. | Not recorded. | Vector; not recorded. | Not recorded. | Confirm provider licensing and redistribution permissions before publication. |
+| Property | Verified value |
+|---|---|
+| Number of bands | 6 |
+| Data type | Float32 |
+| CRS | EPSG:4326 (WGS 84) |
+| Nominal resolution | Approximately 30 m |
+| Width | 47,144 pixels |
+| Height | 5,385 pixels |
+| Pixel width | 0.00026949458523585647 degrees |
+| Pixel height | -0.00026949458523585647 degrees |
 
-| Ancillary variables | No additional ancillary dataset confirmed in the available workflow documentation. | Not applicable until a dataset is identified. | Not applicable. | Not applicable. | Not applicable until a dataset is identified. |
+The six-band indicator mapping used by the public analysis script is:
 
+| Band | Script interpretation |
+|---|---|
+| B1 | NDVI 2017 |
+| B2 | Vegetation cover 2017 (%) |
+| B3 | NDVI 2025 |
+| B4 | Vegetation cover 2025 (%) |
+| B5 | NDVI change |
+| B6 | Vegetation-cover change |
 
+The raster metadata verifies the number of bands, data type, dimensions, and spatial reference. It does not independently establish the scientific meaning or calculation of each band. The band mapping and change calculations require validation against the original raster-generation workflow.
 
-## Data-source verification requirements
-
-
+## 3. Data-source verification requirements
 
 Before final publication, verify and document:
 
+1. The institutional origin, source metadata, and permission conditions for the restoration-site inventory.
+2. The exact Sentinel-2 Earth Engine collection ID.
+3. The original image acquisition-date filters and image counts for 2017 and 2025.
+4. The implementation of annual compositing and SCL cloud and shadow masking.
+5. Native image-band resolution and original processing and export resolutions.
+6. The original image-processing CRS and projection.
+7. The calculation and interpretation of all six raster bands.
+8. Whether a separate administrative boundary dataset was used in other project workflows.
+9. The provider, version, and license of any additional dataset actually used.
 
+## 4. Publication and data-access note
 
-1. The institutional origin, asset metadata and permission conditions for the restoration-site boundaries.
+The public GEE analysis script uses an existing six-band monitoring raster and a cleaned restoration-site FeatureCollection. It does not independently reconstruct the original Sentinel-2 preprocessing workflow.
 
-2. The exact Sentinel-2 Google Earth Engine collection ID and image acquisition-date filters.
+Woreda-level summaries in the public analysis script are calculated from restoration-site polygons grouped by the `Wereda_Nam` attribute. They represent monitored restoration-site footprints, not the full administrative area of each woreda.
 
-3. Native image-band resolution and analysis/export resolution.
+Do not publish restricted restoration-site geometries, institutional asset identifiers, private Google Earth Engine asset paths, or raw site-level data without the required authorization.
 
-4. The coordinate reference system and projection from source and exported datasets.
-
-5. The provider, version and license of any administrative boundary dataset actually used.
-
-6. Any ancillary datasets referenced by the final processing scripts.
-
-
-
-## Publication note
-
-
-
-The monitoring workflow documents Sentinel-2-based NDVI analysis for 2017 and 2025. Missing source metadata must be resolved from original processing scripts, asset metadata and exported raster properties before being presented as verified information.
-
-
-
-Do not publish restricted restoration-site geometries, institutional asset identifiers or raw site-level data without the required authorization.
+Unverified source details must remain clearly identified until supporting metadata or original processing scripts are available.

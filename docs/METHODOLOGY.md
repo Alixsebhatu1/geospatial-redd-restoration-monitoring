@@ -45,36 +45,37 @@ The site-data preparation process includes the following quality-assurance requi
 
 The cleaned dataset count of 1,522 is documented in the project history. Reproducible validation of all final outputs remains necessary.
 
+
 ## 3. Satellite Data and Image Preprocessing
 
 ### 3.1 Satellite data
 
-The documented workflow uses the Google Earth Engine Sentinel-2 Surface Reflectance Harmonized collection.
+The project documents a Sentinel-2-based vegetation monitoring workflow using Google Earth Engine.
 
-The principal bands are:
+The documented monitoring approach uses the following spectral inputs:
 
 | Band | Sentinel-2 band | Purpose |
 |---|---|---|
-| Red | B4 | Red reflectance |
-| Near-infrared | B8 | Near-infrared reflectance |
-| Scene Classification | SCL | Cloud, shadow, and invalid-pixel masking |
+| Red | B4 | Red reflectance for NDVI |
+| Near-infrared | B8 | Near-infrared reflectance for NDVI |
+| Scene Classification | SCL | Intended cloud, shadow, and invalid-pixel masking |
+
+The Sentinel-2 Surface Reflectance Harmonized collection is identified in the project methodology. However, the exact collection ID and original image-processing implementation have not been independently verified from the public repository scripts.
 
 ### 3.2 Monitoring periods
 
-The available GEE script uses calendar-year filtering:
+The monitoring design uses:
 
-- 2017 baseline period.
-- 2025 assessment period.
+- 2017 as the baseline period.
+- 2025 as the assessment period.
 
-The documented script uses a median composite for each annual period.
-
-Exact acquisition dates, image counts, and seasonal comparability must be confirmed against the final executed script and image metadata.
+Annual median compositing and calendar-year filtering are documented as the intended processing approach. However, the exact acquisition-date filters, image counts, and composite-generation procedure cannot currently be reproduced from the available public analysis script.
 
 ### 3.3 Cloud and shadow masking
 
-The documented script uses the Sentinel-2 Scene Classification Layer (SCL).
+The project methodology records the use of the Sentinel-2 Scene Classification Layer (SCL) for cloud, shadow, and invalid-pixel masking.
 
-The following classes are excluded:
+The documented exclusion classes are:
 
 | SCL class | Description |
 |---|---|
@@ -86,7 +87,15 @@ The following classes are excluded:
 | 10 | Thin cirrus |
 | 11 | Snow or ice |
 
-The available script also applies a scene-level cloud-percentage filter. Its final use should be confirmed against the executed processing version.
+These classes describe the documented masking approach. The exact implementation, including any scene-level cloud-percentage filter, remains unverified because the original Sentinel-2 preprocessing script is not included in the public repository.
+
+### 3.4 Processing reproducibility status
+
+The public GEE analysis script reads an existing six-band monitoring raster. It does not reconstruct the original Sentinel-2 image collections, annual composites, or cloud-masking operations.
+
+Consequently, the satellite preprocessing details above should be treated as documented project methodology rather than independently reproducible processing steps.
+
+The original processing script, collection identifiers, acquisition-date filters, and image metadata are required to fully reproduce this stage.
 
 ## 4. NDVI Calculation
 
