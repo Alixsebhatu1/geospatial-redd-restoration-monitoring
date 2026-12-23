@@ -11,7 +11,7 @@
 | Main indicator | Normalized Difference Vegetation Index (NDVI) |
 | Cleaned site inventory | 1,522 restoration-site polygons |
 | Project outputs | Raster products, site-level statistics, CSV summaries and maps |
-| Project status | Documentation and portfolio development; some processing details require verification |
+| Project status | Geospatial monitoring workflow developed; documentation and independent validation are ongoing. |
 
 ## 1. Project overview
 
@@ -46,6 +46,7 @@ flowchart TD
     K --> L[QGIS mapping]
     L --> M[Interpretation and validation]
 ```
+The diagram represents the broader project workflow. The published GEE analysis script starts from an existing six-band raster and site FeatureCollection; it does not independently recreate the original Sentinel-2 preprocessing and compositing steps.
 
 ## 4. NDVI methodology
 
@@ -83,7 +84,7 @@ Two records were excluded from the cleaned analytical inventory:
 - Segedu daget: excluded from the study outputs.
 - Sema_musa: excluded because of unusable or empty geometry.
 
-The cleaned count and exclusion records should be reconciled against the final source inventory before publication of site-level results.
+The cleaned inventory contains 1,522 polygon features. The two documented exclusions and the final inventory should be reconciled against the authoritative source dataset before publication.
 
 ## 6. Six-band raster
 

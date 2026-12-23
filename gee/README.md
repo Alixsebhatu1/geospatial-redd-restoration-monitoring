@@ -34,7 +34,7 @@ Replace these placeholders with the appropriate asset IDs in your private Google
 
 ## 3. Six-band raster specification
 
-The merged raster has six Float32 bands.
+The merged raster has six Float32 bands. The analysis script interprets these bands according to the mapping below. The definitions must be checked against the original raster-generation workflow before the indicators are treated as independently verified.
 
 | Band | Indicator | Description |
 |---|---|---|
@@ -56,10 +56,10 @@ Vegetation condition classification:
 
 ## 4. Spatial resolution and grid alignment
 
-The merged raster uses the following verified spatial specifications:
+The merged raster has the following documented spatial specifications:
 
 - Coordinate reference system: EPSG:4326 (WGS 84).
-- Nominal spatial resolution: approximately 30 metres.
+- Nominal pixel spacing: approximately 30 metres at the study area's latitude. Actual ground dimensions vary with latitude because the raster uses a geographic coordinate reference system (EPSG:4326).
 - Pixel width: 0.00026949458523585647 degrees.
 - Pixel height: -0.00026949458523585647 degrees.
 - Raster width: 47,144 pixels.
