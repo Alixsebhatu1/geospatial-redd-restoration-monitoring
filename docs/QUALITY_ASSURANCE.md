@@ -164,13 +164,13 @@ The aligned one-band mask contains the following pixel counts:
 
 - [x] Confirm zero finite pixels in each band within mask value 0.
 
-- [ ] Inspect the six-band raster values where the mask is 255.
+- [x] Verify six-band raster values where the mask is 255; all 915,992 pixels contain NaN in every band.
 
 - [ ] Confirm the final valid-pixel coverage and site-level sample sizes independently for all reporting outputs.
 
 
 
-**Important limitation:** The six-band raster has no declared GDAL NoData value for its bands. The mask identifies 915,992 pixels as NoData, but the corresponding six-band raster values have not yet been independently inspected. Do not assume these raster cells contain NoData values until that check is completed.
+**Important limitation:** The six-band raster has no declared GDAL NoData value for its bands. Independent inspection confirmed that all 915,992 pixels identified as mask NoData (255) contain NaN in every band. The 28,657,197 background pixels (mask 0) also contain NaN in every band. All 2,444,895 valid study-area pixels (mask 1) contain finite values in all six bands. Although pixel values are verified, GDAL NoData metadata remains unset.
 
 
 
@@ -262,7 +262,7 @@ The independently calculated difference was compared with B6.
 
 
 
-- [ ] Inspect raster values corresponding to mask NoData value 255.
+- [x] Verify raster values corresponding to mask NoData value 255; all six bands contain NaN at these pixels.
 
 - [ ] Confirm comparable image processing and compositing between monitoring periods.
 
@@ -317,14 +317,11 @@ The following items have been confirmed using the available project files and lo
 7. The NDVI change band matches the independently calculated 2025-minus-2017 NDVI difference within Float32 rounding tolerance.
 
 8. The vegetation-cover change band matches the independently calculated 2025-minus-2017 cover difference exactly.
+9. All six bands contain NaN at every mask-0 and mask-255 pixel, and finite values at every mask-1 pixel; GDAL NoData metadata remains unset.
 
 
 
 The following remain open:
-
-
-
-- Inspection of six-band raster values where the mask equals 255.
 
 - Independent verification of image availability, seasonal comparability, cloud masking, and compositing.
 
