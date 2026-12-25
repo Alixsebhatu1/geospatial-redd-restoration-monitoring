@@ -172,6 +172,7 @@ See [Limitations](docs/LIMITATIONS.md) for further information.
 - [Methodology](docs/METHODOLOGY.md)
 - [Data sources](docs/DATA_SOURCES.md)
 - [Quality assurance](docs/QUALITY_ASSURANCE.md)
+- [Spatial overlap cleaning QA report](docs/SPATIAL_OVERLAP_CLEANING_QA_REPORT.md)
 - [Band dictionary](docs/BAND_DICTIONARY.md)
 - [Limitations](docs/LIMITATIONS.md)
 
