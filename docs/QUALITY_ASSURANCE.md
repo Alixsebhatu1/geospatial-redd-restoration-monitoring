@@ -40,7 +40,11 @@ The checklist distinguishes checks completed with available evidence from checks
 
 **Documented dataset history:** The original inventory contained 1,524 features. The cleaned monitoring dataset contains 1,522 polygon features after the two documented exclusions. Further independent reconciliation of all deliverables remains open.
 
+### 2.1 Spatial overlap correction
 
+The 1,522-site polygon dataset underwent a documented spatial overlap correction. Smaller original polygons received priority over larger overlapping polygons; deterministic tie-breakers were applied where needed. The correction preserved all 1,522 site records and the overall spatial footprint, with no remaining overlaps above the 0.01 m² tolerance in the authoritative EPSG:32637 output.
+
+See [Spatial Overlap Cleaning QA Report](SPATIAL_OVERLAP_CLEANING_QA_REPORT.md) for the methodology, validation results, limitations, and supporting audit details.
 
 ## 3. Satellite Imagery Quality Checks
 
