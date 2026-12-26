@@ -173,6 +173,7 @@ See [Limitations](docs/LIMITATIONS.md) for further information.
 - [Data sources](docs/DATA_SOURCES.md)
 - [Quality assurance](docs/QUALITY_ASSURANCE.md)
 - [Spatial overlap cleaning QA report](docs/SPATIAL_OVERLAP_CLEANING_QA_REPORT.md)
+- [NDVI improvement rasters QA report](docs/AMHARA_1522_NDVI_IMPROVEMENT_RASTERS_QA_REPORT.md)
 - [Band dictionary](docs/BAND_DICTIONARY.md)
 - [Limitations](docs/LIMITATIONS.md)
 
