@@ -182,3 +182,71 @@ The continuous improvement raster exactly matches source Band 5 at the tested to
 \---
 
 **\*\*Report status:\*\* QA report reviewed and approved for inclusion in the public GitHub repository.**
+
+## 9. Styled presentation raster and QGIS project verification
+
+**Verification date:** 26 December 2026
+
+### 9.1 Styled raster output
+
+The presentation-ready classified raster is:
+
+`Amhara_REDD_1522_NDVI_Improvement_Classes_Styled.tif`
+
+The original classified raster, `Amhara_REDD_1522_NDVI_Improvement_Classes.tif`, was preserved unchanged.
+
+The styled raster was independently checked against the original classification raster and the valid-pixel mask.
+
+| Validation check | Result |
+|---|---|
+| Pixel values identical to original | Passed |
+| Valid-mask pixels | 2,444,895 |
+| Class counts preserved | Passed |
+| Background pixels outside valid mask | 29,573,189 |
+| Background values outside valid mask | All zero |
+| Background NoData value | 0 |
+| Color table | Palette |
+| Color table entries | 256 |
+| Raster grid and alignment | Match original |
+| Overall validation | Passed |
+
+The five displayed categories use the following colors:
+
+| Class | Meaning | Display color |
+|---:|---|---|
+| 1 | Strong decline | Red |
+| 2 | Moderate decline | Orange |
+| 3 | Little/no change | Yellow |
+| 4 | Moderate improvement | Light green |
+| 5 | Strong improvement | Dark green |
+
+The zero-valued background is assigned NoData in the styled copy so that it displays transparently. The 256-entry color table reflects the Byte data type; only values 0–5 are used in this raster.
+
+### 9.2 QGIS styling verification
+
+The styled GeoTIFF was opened in QGIS 3.40.10 and configured using the Paletted/Unique values renderer.
+
+Verification confirmed:
+
+- Five classification categories are displayed.
+- The class labels and colors are correctly represented.
+- Background value 0 is treated as NoData.
+- The map displays correctly with the background transparent.
+
+### 9.3 QGIS project preservation
+
+The QGIS project was saved as:
+
+`Amhara_REDD_NDVI_Improvement_Map.qgz`
+
+A separate backup was created as:
+
+`Amhara_REDD_NDVI_Improvement_Map_BACKUP.qgz`
+
+The saved project was closed and reopened successfully. The five-category raster display was confirmed after reopening.
+
+### 9.4 Presentation-output QA conclusion
+
+**Result: Passed.** The styled presentation raster preserves the original classification values and spatial grid. Its five-category palette and transparent background were verified, and the QGIS project successfully passed the save-and-reopen check.
+
+This presentation workflow did not modify the original classified raster or the authoritative six-band source raster.
