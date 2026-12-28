@@ -250,3 +250,55 @@ The saved project was closed and reopened successfully. The five-category raster
 **Result: Passed.** The styled presentation raster preserves the original classification values and spatial grid. Its five-category palette and transparent background were verified, and the QGIS project successfully passed the save-and-reopen check.
 
 This presentation workflow did not modify the original classified raster or the authoritative six-band source raster.
+---
+
+## 10. NDVI condition and change raster — pixel-level verification
+
+**Verification date:** 28 December 2026
+
+### 10.1 Output raster
+
+The three-band diagnostic raster is:
+
+`Amhara_1522_NDVI_Condition_Change5.tif`
+
+Its bands are:
+
+1. `NDVI_Condition_2017` — 2017 NDVI condition.
+2. `NDVI_Condition_2025` — 2025 NDVI condition.
+3. `NDVI_Change` — continuous NDVI change.
+
+The classification threshold is 0.30:
+- NDVI >= 0.30: classified as 1.
+- NDVI < 0.30: classified as 0.
+
+### 10.2 Geographic alignment
+
+The source six-band GeoTIFF and the three-band output have matching dimensions (5,948 × 5,383), CRS (EPSG:4326), and pixel size.
+
+Their GDAL geotransform origins differ by one pixel. The comparison therefore aligned corresponding geographic pixels using the appropriate one-row and one-column array offset rather than comparing identical array indices.
+
+The output transform matches the source raster projection reported by Google Earth Engine.
+
+### 10.3 Pixel-by-pixel comparison
+
+The three output bands were compared against the corresponding source bands at geographically matching pixel locations.
+
+| Validation check | Valid matched pixels | Mismatches | Maximum difference |
+|---|---:|---:|---:|
+| 2017 NDVI condition (source Band 1) | 2,444,873 | 0 | 0 |
+| 2025 NDVI condition (source Band 3) | 2,444,873 | 0 | 0 |
+| NDVI change (source Band 5) | 2,444,873 | 0 | 0 |
+| **Total comparisons** | **7,334,619** | **0** | **0** |
+
+The classification outputs were checked against the source NDVI values using the 0.30 threshold. NDVI change was checked against source Band 5 with a tolerance of 0.000001.
+
+All three comparisons produced zero mismatches.
+
+### 10.4 QA conclusion
+
+**Result: Passed.** The three-band output reproduces the expected 2017 classification, 2025 classification, and continuous NDVI change values exactly across all 2,444,873 geographically matched valid pixels.
+
+The one-pixel origin difference was accounted for during comparison. No additional raster export or correction is indicated by this test.
+
+This verification establishes pixel-level agreement for the tested overlapping valid area. It does not independently validate upstream Sentinel-2 processing or ecological interpretation.
