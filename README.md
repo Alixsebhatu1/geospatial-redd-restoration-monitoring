@@ -11,7 +11,7 @@
 | Main indicator | Normalized Difference Vegetation Index (NDVI) |
 | Cleaned site inventory | 1,522 restoration-site polygons |
 | Project outputs | Raster products, site-level statistics, CSV summaries and maps |
-| Project status | Geospatial monitoring workflow developed; documentation and independent validation are ongoing. |
+| Project status | Core geospatial analysis and documented spatial/raster QA completed; upstream preprocessing verification and independent ecological validation remain ongoing. |
 ## 1. Project overview
 
 This project documents a geospatial workflow for preparing restoration-site data and assessing vegetation condition and temporal change using satellite imagery and GIS.
@@ -100,7 +100,7 @@ The six-band GeoTIFF used in the monitoring workflow contains the following veri
 The band order and change calculations were checked against the raster values. Band 5 agrees with the difference between Bands 3 and 1 within Float32 precision, and Band 6 agrees with the difference between Bands 4 and 2.
 
 ## 7. Repository structure
-
+```text
 geospatial-redd-restoration-monitoring/
 ├── docs/
 │   ├── METHODOLOGY.md
