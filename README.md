@@ -12,7 +12,6 @@
 | Cleaned site inventory | 1,522 restoration-site polygons |
 | Project outputs | Raster products, site-level statistics, CSV summaries and maps |
 | Project status | Geospatial monitoring workflow developed; documentation and independent validation are ongoing. |
-
 ## 1. Project overview
 
 This project documents a geospatial workflow for preparing restoration-site data and assessing vegetation condition and temporal change using satellite imagery and GIS.
@@ -77,67 +76,56 @@ NDVI is a vegetation-condition indicator. It does not independently establish fo
 
 ## 5. Site inventory and data quality
 
-The original restoration-site inventory contained 1,524 records. The cleaned monitoring inventory contains 1,522 polygon features.
+The original restoration-site inventory contained 1,524 records. The cleaned monitoring inventory contains 1,522 final polygon features.
 
 Two records were excluded from the cleaned analytical inventory:
+- Segedu daget: excluded from the final monitoring inventory.
+- Sema_musa: excluded because of empty geometry.
 
-- Segedu daget: excluded from the study outputs.
-- Sema_musa: excluded because of unusable or empty geometry.
-
-The cleaned inventory contains 1,522 polygon features. The two documented exclusions and the final inventory should be reconciled against the authoritative source dataset before publication.
+The cleaned inventory was validated for feature count, geometry validity, empty geometries and spatial overlaps. The final 1,522-feature inventory is the authoritative site layer used in the documented monitoring workflow.
 
 ## 6. Six-band raster
 
-A six-band GeoTIFF was produced for the monitoring workflow.
+The six-band GeoTIFF used in the monitoring workflow contains the following verified variables:
 
-The intended band assignments documented in the working processing workflow are:
+| Band | Variable | Definition | Verification status |
+|---|---|---|---|
+| 1 | NDVI_2017 | Baseline NDVI | Verified |
+| 2 | Cover_2017 (%) | Baseline vegetation cover (%) | Verified |
+| 3 | NDVI_2025 | Assessment NDVI | Verified |
+| 4 | Cover_2025 (%) | Assessment vegetation cover (%) | Verified |
+| 5 | NDVI_Change | NDVI_2025 - NDVI_2017 | Verified |
+| 6 | Cover_Change | Cover_2025 - Cover_2017 | Verified |
 
-| Band | Intended variable | Verification status |
-|---|---|---|
-| 1 | NDVI_2017 | Provisional |
-| 2 | VegPct_2017 | Provisional |
-| 3 | NDVI_2025 | Provisional |
-| 4 | VegPct_2025 | Provisional |
-| 5 | NDVI_Change | Provisional |
-| 6 | VegCover_Change_pp | Provisional |
-
-These assignments must be checked against the original image-building code, export metadata and pixel values before being treated as independently verified.
+The band order and change calculations were checked against the raster values. Band 5 agrees with the difference between Bands 3 and 1 within Float32 precision, and Band 6 agrees with the difference between Bands 4 and 2.
 
 ## 7. Repository structure
 
-```text
 geospatial-redd-restoration-monitoring/
-|-- README.md
-|-- LICENSE_DECISION.md
-|-- .gitignore
-|-- data/
-|   `-- README.md
-|-- docs/
-|   |-- METHODOLOGY.md
-|   |-- DATA_SOURCES.md
-|   |-- QUALITY_ASSURANCE.md
-|   |-- BAND_DICTIONARY.md
-|   `-- LIMITATIONS.md
-|-- gee/
-|   |-- README.md
-|   `-- scripts/
-|-- python/
-|   |-- README.md
-|   `-- scripts/
-|-- qgis/
-|   |-- README.md
-|   `-- styles/
-|-- outputs/
-|   `-- README.md
-`-- screenshots/
-    |-- README.md
-    |-- Map_GEE_Around Hayike.png
-    |-- PiChart_TotalRestoration.png
-    |-- Woreda Ranking By current Mean NDVI2017.png
-    `-- Woreda Ranking By current_vegetationCover.png
-```
+├── docs/
+│   ├── METHODOLOGY.md
+│   ├── DATA_SOURCES.md
+│   ├── QUALITY_ASSURANCE.md
+│   ├── BAND_DICTIONARY.md
+│   ├── LIMITATIONS.md
+│   ├── SPATIAL_OVERLAP_CLEANING_QA_REPORT.md
+│   └── AMHARA_1522_NDVI_IMPROVEMENT_RASTERS_QA_REPORT.md
+├── gee/
+│   ├── README.md
+│   └── scripts/
+│       ├── 01_site_and_woreda_analysis.js
+│       └── 02_ndvi_condition_and_change.js
+├── python/
+│   └── README.md
+├── qgis/
+│   └── README.md
+├── screenshots/
+├── data/
+├── outputs/
+├── LICENSE_DECISION.md
+└── README.md
 
-The scripts and processing products should be added only after they have been checked, sanitized and authorized for publication.
+The published GEE scripts use placeholder asset IDs to protect private Earth Engine resources. Users must configure their own authorized asset IDs before running the scripts. Processing products are not included unless their publication and data-sharing permissions have been confirmed.
 
 ## 8. Project screenshots
 
