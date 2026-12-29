@@ -42,7 +42,7 @@ The checklist distinguishes checks completed with available evidence from checks
 
 ### 2.1 Spatial overlap correction
 
-The 1,522-site polygon dataset underwent a documented spatial overlap correction. Smaller original polygons received priority over larger overlapping polygons; deterministic tie-breakers were applied where needed. The correction preserved all 1,522 site records and the overall spatial footprint, with no remaining overlaps above the 0.01 m² tolerance in the authoritative EPSG:32637 output.
+The 1,522-site polygon dataset underwent a documented spatial overlap correction. Smaller original polygons received priority over larger overlapping polygons; deterministic tie-breakers were applied where needed. The correction preserved all 1,522 site records and the overall spatial footprint. Final validation confirmed zero remaining polygon overlaps in the authoritative EPSG:32637 output.
 
 See [Spatial Overlap Cleaning QA Report](SPATIAL_OVERLAP_CLEANING_QA_REPORT.md) for the methodology, validation results, limitations, and supporting audit details.
 
@@ -78,7 +78,7 @@ The monitoring years are confirmed in the source analysis script. This does not,
 
 
 
-- [x] Confirm raster dimensions: 5,948 columns × 5,383 rows.
+- [x] Confirm raster dimensions: 5,948 columns x 5,383 rows.
 
 - [x] Confirm six data bands in the exported GeoTIFF.
 

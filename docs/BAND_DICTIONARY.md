@@ -117,7 +117,7 @@ The inspected six-band GeoTIFF has the following characteristics:
 
 | Property | Verified value |
 |---|---|
-| Dimensions | 5,948 × 5,383 pixels |
+| Dimensions | 5,948 x 5,383 pixels |
 | Number of bands | 6 |
 | Data type | Float32 |
 | CRS | EPSG:4326 |
