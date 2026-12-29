@@ -121,24 +121,23 @@ Invalid pixels and undefined denominators must be handled consistently.
 
 The documented GEE workflow uses an NDVI threshold of 0.30.
 
-The intended classification is:
+The verified classification is:
 
-- Above-threshold group: NDVI greater than 0.30.
-- At-or-below-threshold group: NDVI less than or equal to 0.30.
+- Green group: NDVI greater than or equal to 0.30.
+- Red group: NDVI less than 0.30.
 
-The intended vegetation-cover percentage is:
+The vegetation-cover percentage is calculated as:
 
 \[
 VegCover(\%) =
-\frac{\text{Valid pixels with NDVI above 0.30}}
+\frac{\text{Valid pixels with NDVI greater than or equal to 0.30}}
 {\text{All valid pixels}}
 \times 100
 \]
 
 This is a threshold-based vegetation-condition indicator. It is not automatically a validated forest-cover classification.
 
-The exact threshold operator must be confirmed against the final script, particularly whether it uses `gt(0.30)` or `gte(0.30)`.
-
+The classification operator is verified against the public GEE analysis scripts: values equal to 0.30 belong to the Green group.
 ## 6. Temporal Change Analysis
 
 ### 6.1 NDVI change
@@ -259,7 +258,7 @@ The following items require confirmation against the final executed scripts and 
 - Exact image acquisition and compositing windows.
 - Final image collection and cloud-filter settings.
 - Reflectance scaling and processing details.
-- Exact NDVI threshold operator.
+- Independent ecological validation of the NDVI threshold and its interpretation.
 - Actual raster band identities and order.
 - Independent consistency of temporal change bands.
 - Site-level valid-pixel coverage.

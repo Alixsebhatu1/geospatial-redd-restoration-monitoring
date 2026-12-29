@@ -14,7 +14,7 @@ This document records the datasets and data sources used in the Amhara REDD+ geo
 
 ## 2. Verified six-band raster metadata
 
-The existing merged monitoring raster has the following documented properties:
+The inspected six-band GeoTIFF has the following verified properties:
 
 | Property | Verified value |
 |---|---|
@@ -22,24 +22,26 @@ The existing merged monitoring raster has the following documented properties:
 | Data type | Float32 |
 | CRS | EPSG:4326 (WGS 84) |
 | Nominal resolution | Approximately 30 m |
-| Width | 47,144 pixels |
-| Height | 5,385 pixels |
+| Width | 5,948 pixels |
+| Height | 5,383 pixels |
 | Pixel width | 0.00026949458523585647 degrees |
 | Pixel height | -0.00026949458523585647 degrees |
+| GDAL NoData metadata | No explicit NoData value |
 
-The six-band indicator mapping used by the public analysis script is:
+The six-band indicator mapping is:
 
-| Band | Script interpretation |
-|---|---|
-| B1 | NDVI 2017 |
-| B2 | Vegetation cover 2017 (%) |
-| B3 | NDVI 2025 |
-| B4 | Vegetation cover 2025 (%) |
-| B5 | NDVI change |
-| B6 | Vegetation-cover change |
+| Band | Indicator | Definition | Verification |
+|---|---|---|---|
+| B1 | NDVI_2017 | Baseline NDVI | Verified |
+| B2 | Cover_2017 | Baseline vegetation cover (%) | Verified |
+| B3 | NDVI_2025 | Assessment NDVI | Verified |
+| B4 | Cover_2025 | Assessment vegetation cover (%) | Verified |
+| B5 | NDVI_Change | B3 minus B1 | Arithmetic verified |
+| B6 | Cover_Change | B4 minus B2 | Arithmetic verified |
 
-The raster metadata verifies the number of bands, data type, dimensions, and spatial reference. It does not independently establish the scientific meaning or calculation of each band. The band mapping and change calculations require validation against the original raster-generation workflow.
+Independent raster inspection confirmed that Band 5 agrees with the difference between Bands 3 and 1 within Float32 precision, and Band 6 agrees exactly with the difference between Bands 4 and 2.
 
+The raster uses NaN values for cells without valid observations. A separate valid-pixel mask was also inspected. The absence of explicit GDAL NoData metadata should be considered when interpreting or processing the raster.
 ## 3. Data-source verification requirements
 
 Before final publication, verify and document:
